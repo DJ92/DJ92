@@ -25,7 +25,7 @@ This page is an index of my public code, system designs, and technical notes.
 
 - [Two-Tower Candidate Generation](https://github.com/DJ92/applied-ml/tree/main/recommendation-systems/01-two-tower-candidate-generation): embedding-based retrieval compared with popularity and matrix factorization baselines.
 - [DCN-V2 Commerce Ranking](https://github.com/DJ92/applied-ml/tree/main/ranking-systems/01-dcnv2-commerce-ranking): deep ranking over sparse and dense features, with ablation and calibration analysis.
-- [ONNX Low-Latency Serving Lab](https://github.com/DJ92/applied-ml/tree/main/serving-systems/01-onnx-latency-lab): PyTorch-to-ONNX export with a reproducible CPU benchmark. ONNX Runtime was 5.0x faster than eager PyTorch at one row and 1.4x at 512 (one thread, untrained weights).
+- [ONNX Low-Latency Serving Lab](https://github.com/DJ92/applied-ml/tree/main/serving-systems/01-onnx-latency-lab): PyTorch-to-ONNX export with a reproducible CPU benchmark. ONNX Runtime was 4-5x faster than eager PyTorch at one row and 1.3-1.4x at 512 (one thread, untrained weights).
 - [Real-Time Payment Risk Decisioning](https://github.com/DJ92/applied-ml/tree/main/risk-systems/01-realtime-payment-risk-decisioning): event-time features, stream scoring, and approve, review, or decline thresholds on a PaySim-style dataset.
 
 ### System designs
