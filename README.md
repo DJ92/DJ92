@@ -2,17 +2,30 @@
 
 # Dheeraj Joshi
 
-Staff systems and machine learning engineer working on retrieval, ranking, recommendation, and GenAI systems.
+Staff systems and machine learning engineer specializing in large-scale personalization, ranking, and ML platforms. I also work on agentic AI systems and open-source LLMs.
 
-This page is an index of my public code, system designs, and technical notes.
+In my day job, I design and build systems that serve millions of users. The work here is personal: code, system designs, and notes that show how I approach the same kinds of problems. [More about me](https://dj92.github.io/interview-notes/about/)
 
-## Start Here
+## Featured Result
 
-| Topic | Start with | Then read |
+**Why ONNX Runtime beats PyTorch on small batches.** I benchmarked a DCN-V2 ranking model on one CPU thread:
+
+| Rows per call | ONNX Runtime vs eager PyTorch |
+| --- | --- |
+| 1 | 4-5x faster |
+| 512 | 1.3-1.4x faster |
+
+About 77% of PyTorch's one-row latency was fixed per-call overhead, so the gain depends on the batch size you serve. The model had untrained weights, so this measures latency only. [Method, limits, and raw data](https://github.com/DJ92/applied-ml/tree/main/serving-systems/01-onnx-latency-lab#results)
+
+## Where to Look
+
+| Area | Code | Design and notes |
 | --- | --- | --- |
-| Agent workflows | [Sovereign Agent Platform](https://github.com/DJ92/genai/tree/main/sovereign-agent-platform) | [Tool Use](https://github.com/DJ92/ai-research-portfolio/tree/main/02-tool-use), [AI SDLC notes](https://dj92.github.io/interview-notes/notes/ai-sdlc/) |
-| Retrieval and ranking | [Commerce Recommendation Stack design](https://github.com/DJ92/ml-system-design/blob/main/designs/02-commerce-recommendation-stack.md) | [Two-Tower Candidate Generation](https://github.com/DJ92/applied-ml/tree/main/recommendation-systems/01-two-tower-candidate-generation), [DCN-V2 Ranking](https://github.com/DJ92/applied-ml/tree/main/ranking-systems/01-dcnv2-commerce-ranking), [ONNX Latency Lab](https://github.com/DJ92/applied-ml/tree/main/serving-systems/01-onnx-latency-lab) |
-| LLM foundations | [Transformer Architecture](https://github.com/DJ92/ai-research-portfolio/tree/main/09-transformer-architecture) | [Pre-Training](https://github.com/DJ92/ai-research-portfolio/tree/main/10-llm-pre-training), [Post-Training](https://github.com/DJ92/ai-research-portfolio/tree/main/11-post-training-methods), [Parameter-Efficient Tuning](https://github.com/DJ92/ai-research-portfolio/tree/main/12-parameter-efficient-tuning) |
+| Retrieval and ranking | [Two-Tower Retrieval](https://github.com/DJ92/applied-ml/tree/main/recommendation-systems/01-two-tower-candidate-generation), [DCN-V2 Ranking](https://github.com/DJ92/applied-ml/tree/main/ranking-systems/01-dcnv2-commerce-ranking) | [Commerce Recommendation Stack](https://github.com/DJ92/ml-system-design/blob/main/designs/02-commerce-recommendation-stack.md), [News Feed Ranking](https://github.com/DJ92/ml-system-design/blob/main/designs/01-newsfeed-ranking.md) |
+| Low-latency serving | [ONNX Latency Lab](https://github.com/DJ92/applied-ml/tree/main/serving-systems/01-onnx-latency-lab) | [ONNX Java Serving](https://dj92.github.io/interview-notes/notes/onnx-java-serving/) |
+| Agent platforms | [Sovereign Agent Platform](https://github.com/DJ92/genai/tree/main/sovereign-agent-platform), [Tool Use](https://github.com/DJ92/ai-research-portfolio/tree/main/02-tool-use) | [AI SDLC](https://dj92.github.io/interview-notes/notes/ai-sdlc/) |
+| LLM training and alignment | [Transformer](https://github.com/DJ92/ai-research-portfolio/tree/main/09-transformer-architecture), [Pre-Training](https://github.com/DJ92/ai-research-portfolio/tree/main/10-llm-pre-training), [SFT and DPO](https://github.com/DJ92/ai-research-portfolio/tree/main/11-post-training-methods), [LoRA](https://github.com/DJ92/ai-research-portfolio/tree/main/12-parameter-efficient-tuning) | [RLHF vs DPO](https://dj92.github.io/interview-notes/notes/alignment-rlhf-dpo/), [LoRA and Quantization](https://dj92.github.io/interview-notes/notes/peft-lora-quantization/) |
+| Evaluation and safety | [Prompt Injection Detector](https://github.com/DJ92/ai-research-portfolio/tree/main/05-agent-safety) | [LLM Evaluation](https://dj92.github.io/interview-notes/notes/llm-evaluation/) |
 
 ## Selected Projects
 
@@ -25,24 +38,8 @@ This page is an index of my public code, system designs, and technical notes.
 
 - [Two-Tower Candidate Generation](https://github.com/DJ92/applied-ml/tree/main/recommendation-systems/01-two-tower-candidate-generation): embedding-based retrieval compared with popularity and matrix factorization baselines.
 - [DCN-V2 Commerce Ranking](https://github.com/DJ92/applied-ml/tree/main/ranking-systems/01-dcnv2-commerce-ranking): deep ranking over sparse and dense features, with ablation and calibration analysis.
-- [ONNX Low-Latency Serving Lab](https://github.com/DJ92/applied-ml/tree/main/serving-systems/01-onnx-latency-lab): PyTorch-to-ONNX export with a reproducible CPU benchmark. ONNX Runtime was 4-5x faster than eager PyTorch at one row and 1.3-1.4x at 512 (one thread, untrained weights).
+- [ONNX Low-Latency Serving Lab](https://github.com/DJ92/applied-ml/tree/main/serving-systems/01-onnx-latency-lab): PyTorch-to-ONNX export, a reproducible CPU benchmark, and a scoring path with a mock feature store.
 - [Real-Time Payment Risk Decisioning](https://github.com/DJ92/applied-ml/tree/main/risk-systems/01-realtime-payment-risk-decisioning): event-time features, stream scoring, and approve, review, or decline thresholds on a PaySim-style dataset.
-
-### System designs
-
-- [News Feed Ranking](https://github.com/DJ92/ml-system-design/blob/main/designs/01-newsfeed-ranking.md): two-stage retrieval and ranking, designed for 100M+ DAU and a sub-100ms P99 target.
-- [Commerce Recommendation Stack](https://github.com/DJ92/ml-system-design/blob/main/designs/02-commerce-recommendation-stack.md): candidate generation, ranking, online features, ONNX serving, and rollout in one design.
-
-## Technical Notes
-
-Published at [dj92.github.io/interview-notes](https://dj92.github.io/interview-notes/):
-
-- [Transformer Architecture](https://dj92.github.io/interview-notes/notes/transformer-architecture/)
-- [LLM Pre-training](https://dj92.github.io/interview-notes/notes/llm-pretraining/)
-- [Alignment: RLHF vs DPO](https://dj92.github.io/interview-notes/notes/alignment-rlhf-dpo/)
-- [LoRA and Quantization](https://dj92.github.io/interview-notes/notes/peft-lora-quantization/)
-- [Long Context LLMs](https://dj92.github.io/interview-notes/notes/long-context-llms/)
-- [ONNX Java Serving](https://dj92.github.io/interview-notes/notes/onnx-java-serving/)
 
 ## Repositories
 
@@ -52,6 +49,6 @@ Published at [dj92.github.io/interview-notes](https://dj92.github.io/interview-n
 | [applied-ml](https://github.com/DJ92/applied-ml) | Ranking, retrieval, serving, and payment-risk projects |
 | [ai-research-portfolio](https://github.com/DJ92/ai-research-portfolio) | Transformer, training, evaluation, and agent implementations |
 | [ml-system-design](https://github.com/DJ92/ml-system-design) | Written ML system designs |
-| [interview-notes](https://github.com/DJ92/interview-notes) | Source for the technical notes site |
+| [interview-notes](https://github.com/DJ92/interview-notes) | Source for my [technical notes site](https://dj92.github.io/interview-notes/) |
 
-These are personal projects. Scale and latency figures in the designs are targets, not measured production results.
+The ONNX lab is the only project here with published benchmark results so far. Scale and latency figures in the designs are targets, not measurements.
