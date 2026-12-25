@@ -2,7 +2,7 @@
 
 # Dheeraj Joshi
 
-Systems and machine learning engineer working on retrieval, ranking, recommendation, and GenAI systems.
+Staff systems and machine learning engineer working on retrieval, ranking, recommendation, and GenAI systems.
 
 This page is an index of my public code, system designs, and technical notes.
 
