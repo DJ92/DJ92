@@ -2,9 +2,9 @@
 
 # Dheeraj Joshi
 
-Staff systems and machine learning engineer specializing in large-scale personalization, ranking, and ML platforms. I also work on agentic AI systems and open-source LLMs.
+Staff systems and machine learning engineer in digital advertising, specializing in large-scale personalization, ranking, and ML platforms. I also work on agentic AI systems and open-source LLMs.
 
-In my day job, I design and build systems that serve millions of users. The work here is personal: code, system designs, and notes that show how I approach the same kinds of problems. [Homepage](https://dj92.github.io/)
+I have designed and built systems that serve millions of users. The work here is personal: code, system designs, and notes that show how I approach the same kinds of problems. [Homepage](https://dj92.github.io/)
 
 ## Featured Result
 
