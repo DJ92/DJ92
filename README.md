@@ -18,7 +18,7 @@ This page is an index of my public code, system designs, and technical notes.
 
 ### GenAI systems
 
-- [Sovereign Agent Platform](https://github.com/DJ92/genai/tree/main/sovereign-agent-platform): small-model-first workflow platform with policy-gated tool use, ingestion, job orchestration, a golden-task evaluation harness, and a developer CLI.
+- [Sovereign Agent Platform](https://github.com/DJ92/genai/tree/main/sovereign-agent-platform): small-model-first workflow platform with policy-gated tool use, ingestion, job orchestration, a golden-task evaluation harness, and a developer CLI. The model path is currently a deterministic stub.
 - [Fine-Tuning + Retrieval Efficiency Lab](https://github.com/DJ92/genai/tree/main/fine-tuning/01-finetuning-retrieval-efficiency): LoRA-style query adaptation and retrieval indexes at 768, 384, and 256 dimensions, with tooling to compare quality, memory, and latency.
 
 ### Ranking, retrieval, and risk
