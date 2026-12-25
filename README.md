@@ -2,82 +2,56 @@
 
 # Dheeraj Joshi
 
-Systems and machine learning engineer working across retrieval, ranking, recommendation, and GenAI systems.
+Systems and machine learning engineer working on retrieval, ranking, recommendation, and GenAI systems.
 
-- Based in Boston, MA
-- Focus: search, recommendation, retrieval, GenAI evaluation, agent reliability, and experimentation
-- Email: [joshidheeraj1992@gmail.com](mailto:joshidheeraj1992@gmail.com)
+This page is an index of my public code, system designs, and technical notes.
 
-## Overview
+## Start Here
 
-This profile is a working index of my repositories, design documents, experiments, model cards, and technical writing. The portfolio spans ML systems, GenAI implementations, research reproductions, and writing on retrieval, ranking, recommendation, evaluation, agent reliability, and production trade-offs.
+| Topic | Start with | Then read |
+| --- | --- | --- |
+| Agent workflows | [Sovereign Agent Platform](https://github.com/DJ92/genai/tree/main/sovereign-agent-platform) | [Tool Use](https://github.com/DJ92/ai-research-portfolio/tree/main/02-tool-use), [AI SDLC notes](https://dj92.github.io/interview-notes/notes/ai-sdlc/) |
+| Retrieval and ranking | [Commerce Recommendation Stack design](https://github.com/DJ92/ml-system-design/blob/main/designs/02-commerce-recommendation-stack.md) | [Two-Tower Candidate Generation](https://github.com/DJ92/applied-ml/tree/main/recommendation-systems/01-two-tower-candidate-generation), [DCN-V2 Ranking](https://github.com/DJ92/applied-ml/tree/main/ranking-systems/01-dcnv2-commerce-ranking), [ONNX Latency Lab](https://github.com/DJ92/applied-ml/tree/main/serving-systems/01-onnx-latency-lab) |
+| LLM foundations | [Transformer Architecture](https://github.com/DJ92/ai-research-portfolio/tree/main/09-transformer-architecture) | [Pre-Training](https://github.com/DJ92/ai-research-portfolio/tree/main/10-llm-pre-training), [Post-Training](https://github.com/DJ92/ai-research-portfolio/tree/main/11-post-training-methods), [Parameter-Efficient Tuning](https://github.com/DJ92/ai-research-portfolio/tree/main/12-parameter-efficient-tuning) |
 
-The organizing idea is simple: move from foundations and experiments to production-shaped systems and system design.
+## Selected Projects
 
-## Repository Guide
+### GenAI systems
 
-- [AI Research Portfolio](https://github.com/DJ92/ai-research-portfolio)
-  This repo contains research reproductions and evaluation-heavy projects covering transformers, alignment, RAG, tool use, safety, interpretability, and model behavior analysis.
-- [GenAI](https://github.com/DJ92/genai)
-  This repo contains implementation-focused GenAI systems including RAG, multimodal retrieval, guardrails, workflow platforms, cost optimization, and fine-tuning labs.
-- [Applied ML](https://github.com/DJ92/applied-ml)
-  This repo contains recommender systems, ranking and retrieval pipelines, serving benchmarks, payment-risk modeling, time series work, and broader applied ML experiments.
-- [ML System Design](https://github.com/DJ92/ml-system-design)
-  This repo contains written system designs for ranking, retrieval, recommendation, online features, experimentation, rollout, and production ML architecture.
-- [Technical Writing](https://dj92.github.io/interview-notes)
-  This site contains long-form notes on transformer foundations, evaluation methods, system design, and practical trade-offs in ML and GenAI systems.
-- [Hugging Face](https://huggingface.co/Djosh1992)
-  This profile contains model cards and public artifacts for experiments such as sequential recommendation and other implementation-focused work.
+- [Sovereign Agent Platform](https://github.com/DJ92/genai/tree/main/sovereign-agent-platform): small-model-first workflow platform with policy-gated tool use, ingestion, job orchestration, a golden-task evaluation harness, and a developer CLI.
+- [Fine-Tuning + Retrieval Efficiency Lab](https://github.com/DJ92/genai/tree/main/fine-tuning/01-finetuning-retrieval-efficiency): LoRA-style query adaptation and retrieval indexes at 768, 384, and 256 dimensions, with tooling to compare quality, memory, and latency.
 
-## Selected Projects and Designs
+### Ranking, retrieval, and risk
 
-- [News Feed Ranking System Design](https://github.com/DJ92/ml-system-design/blob/main/designs/01-newsfeed-ranking.md)
-  This design covers two-stage retrieval plus ranking for large-scale feeds, with feature pipelines, online experimentation, and sub-100ms P99 serving goals.
-- [Commerce Recommendation Stack](https://github.com/DJ92/ml-system-design/blob/main/designs/02-commerce-recommendation-stack.md)
-  This design connects candidate generation, ranking, online features, ONNX serving, observability, and rollout strategy in one end-to-end commerce ML system.
-- [LLM Evaluation Framework](https://github.com/DJ92/ai-research-portfolio/tree/main/01-llm-evaluation)
-  This project explores automated metrics, LLM-as-judge workflows, human review, and cost tracking, including public results such as 0.82 judge-human correlation.
-- [Real-Time Payment Risk Decisioning](https://github.com/DJ92/applied-ml/tree/main/risk-systems/01-realtime-payment-risk-decisioning)
-  This project explores event-time features, streaming-style scoring, review-queue thresholds, and fallback rules for payment-risk decisioning.
-- [Sovereign Agent Platform](https://github.com/DJ92/genai/tree/main/sovereign-agent-platform)
-  This implementation covers a small-model-first workflow platform with policy gating, ingestion, job orchestration, golden-task evaluation, and a developer CLI.
-- [Fine-Tuning + Retrieval Efficiency Lab](https://github.com/DJ92/genai/tree/main/fine-tuning/01-finetuning-retrieval-efficiency)
-  This lab compares LoRA-style adaptation and compact retrieval indexes at `768`, `384`, and `256` dimensions under latency, memory, and answer-quality trade-offs.
-- [Technical Writing on Evaluation and Transformers](https://dj92.github.io/interview-notes)
-  This writing collection focuses on transformer foundations, evaluation methods, and production trade-offs in modern ML and GenAI systems.
+- [Two-Tower Candidate Generation](https://github.com/DJ92/applied-ml/tree/main/recommendation-systems/01-two-tower-candidate-generation): embedding-based retrieval compared with popularity and matrix factorization baselines.
+- [DCN-V2 Commerce Ranking](https://github.com/DJ92/applied-ml/tree/main/ranking-systems/01-dcnv2-commerce-ranking): deep ranking over sparse and dense features, with ablation and calibration analysis.
+- [ONNX Low-Latency Serving Lab](https://github.com/DJ92/applied-ml/tree/main/serving-systems/01-onnx-latency-lab): PyTorch-to-ONNX export, CPU inference benchmarking, and simulated online feature lookup.
+- [Real-Time Payment Risk Decisioning](https://github.com/DJ92/applied-ml/tree/main/risk-systems/01-realtime-payment-risk-decisioning): event-time features, stream scoring, and approve, review, or decline thresholds on a PaySim-style dataset.
 
-## Portfolio Structure
+### System designs
 
-```text
-Foundations and reproductions  -> ai-research-portfolio
-Research, evaluation, safety   -> ai-research-portfolio + technical writing
-Production-shaped GenAI        -> genai
-Applied ML implementations     -> applied-ml
-System design and architecture -> ml-system-design
-External model cards           -> Hugging Face
-```
+- [News Feed Ranking](https://github.com/DJ92/ml-system-design/blob/main/designs/01-newsfeed-ranking.md): two-stage retrieval and ranking, designed for 100M+ DAU and a sub-100ms P99 target.
+- [Commerce Recommendation Stack](https://github.com/DJ92/ml-system-design/blob/main/designs/02-commerce-recommendation-stack.md): candidate generation, ranking, online features, ONNX serving, and rollout in one design.
 
-The repos move from core model mechanics to applied systems and production trade-offs.
+## Technical Notes
 
-## Research and Reading Threads
+Published at [dj92.github.io/interview-notes](https://dj92.github.io/interview-notes/):
 
-- Transformers and representation learning:
-  attention, positional methods, encoder/decoder mechanics, and the building blocks behind transformer-based systems.
-- Pretraining, scaling, and efficient tuning:
-  BERT-style MLM, GPT-style CLM, scaling-law ideas, LoRA, and QLoRA-style adaptation work.
-- Alignment and safety:
-  RLHF, DPO, Constitutional AI, chain-of-thought faithfulness, and safety-focused evaluation.
-- Retrieval and agents:
-  RAG, long-context behavior, tool use, ReAct-style workflows, multimodal retrieval, and grounded generation.
-- Recommendation and reinforcement learning:
-  neural collaborative filtering, sequential recommenders, multi-behavior user modeling, PPO, and DQN.
+- [Transformer Architecture](https://dj92.github.io/interview-notes/notes/transformer-architecture/)
+- [LLM Pre-training](https://dj92.github.io/interview-notes/notes/llm-pretraining/)
+- [Alignment: RLHF vs DPO](https://dj92.github.io/interview-notes/notes/alignment-rlhf-dpo/)
+- [LoRA and Quantization](https://dj92.github.io/interview-notes/notes/peft-lora-quantization/)
+- [Long Context LLMs](https://dj92.github.io/interview-notes/notes/long-context-llms/)
+- [ONNX Java Serving](https://dj92.github.io/interview-notes/notes/onnx-java-serving/)
 
-The fuller implementation notes for these threads are distributed across the repositories and writing linked above.
+## Repositories
 
-## Portfolio at a Glance
+| Repository | Contents |
+| --- | --- |
+| [genai](https://github.com/DJ92/genai) | GenAI platform and fine-tuning implementations |
+| [applied-ml](https://github.com/DJ92/applied-ml) | Ranking, retrieval, serving, and payment-risk projects |
+| [ai-research-portfolio](https://github.com/DJ92/ai-research-portfolio) | Transformer, training, evaluation, and agent implementations |
+| [ml-system-design](https://github.com/DJ92/ml-system-design) | Written ML system designs |
+| [interview-notes](https://github.com/DJ92/interview-notes) | Source for the technical notes site |
 
-- 33 projects across AI research, GenAI systems, applied ML, and system design.
-- 6 repository families covering research reproductions, GenAI implementations, applied ML labs, design docs, technical writing, and model cards.
-- 22 paper implementations and reading threads spanning transformers, alignment, retrieval, recommendation, and reinforcement learning.
-- System constraints covered include 100M+ DAU ranking designs, sub-100ms P99 serving targets, sub-500ms retrieval paths, and low-overhead guardrail patterns.
-- Documentation includes README-first project writeups, design documents, and long-form technical notes across the portfolio.
+These are personal projects. Scale and latency figures in the designs are targets, not measured production results.
