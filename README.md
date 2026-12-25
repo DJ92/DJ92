@@ -50,5 +50,3 @@ About 77% of PyTorch's one-row latency was fixed per-call overhead, so the gain 
 | [ai-research-portfolio](https://github.com/DJ92/ai-research-portfolio) | Transformer, training, evaluation, and agent implementations |
 | [ml-system-design](https://github.com/DJ92/ml-system-design) | Written ML system designs |
 | [tech-notes](https://github.com/DJ92/tech-notes) | Source for my [technical notes site](https://dj92.github.io/tech-notes/) |
-
-The ONNX lab is the only project here with published benchmark results so far. Scale and latency figures in the designs are targets, not measurements.
