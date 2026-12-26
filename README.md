@@ -28,20 +28,25 @@ Both two-tower rows use the same network. The best one beat co-occurrence by onl
 
 About 77% of PyTorch's one-row latency was fixed per-call overhead, so the gain depends on the batch size you serve. The model had untrained weights, so this measures latency only. [Method, limits, and raw data](https://github.com/DJ92/applied-ml/tree/main/serving-systems/01-onnx-latency-lab#results)
 
+**Containing a coding agent that builds hostile pull requests.** The [agent sandbox](https://github.com/DJ92/genai/tree/main/agent-sandbox) runs untrusted code in gVisor with no network interface, keeps credentials in a separate proxy, and checks every action and exported patch. It is tested with 49 attacks. Each must fail with the defenses on, and succeed with the relevant one off, which shows that the test is real.
+
+Five of those attacks worked against the first version. A review found them, and each is now a test. It uses a scripted model and has had no outside security review. [Threat model, attacks, and known gaps](https://github.com/DJ92/genai/tree/main/agent-sandbox#attacks)
+
 ## Where to Look
 
 | Area | Code | Design and notes |
 | --- | --- | --- |
 | Retrieval and ranking | [Two-Tower Retrieval](https://github.com/DJ92/applied-ml/tree/main/recommendation-systems/01-two-tower-candidate-generation), [DCN-V2 Ranking](https://github.com/DJ92/applied-ml/tree/main/ranking-systems/01-dcnv2-commerce-ranking) | [Commerce Recommendation Stack](https://github.com/DJ92/ml-system-design/blob/main/designs/02-commerce-recommendation-stack.md), [News Feed Ranking](https://github.com/DJ92/ml-system-design/blob/main/designs/01-newsfeed-ranking.md), [Two-Tower Retrieval note](https://dj92.github.io/tech-notes/notes/two-tower-retrieval/) |
 | Low-latency serving | [ONNX Latency Lab](https://github.com/DJ92/applied-ml/tree/main/serving-systems/01-onnx-latency-lab) | [ONNX vs PyTorch Latency](https://dj92.github.io/tech-notes/notes/onnx-vs-pytorch-latency/), [ONNX Java Serving](https://dj92.github.io/tech-notes/notes/onnx-java-serving/) |
-| Agent platforms | [Sovereign Agent Platform](https://github.com/DJ92/genai/tree/main/sovereign-agent-platform), [Tool Use](https://github.com/DJ92/ai-research-portfolio/tree/main/02-tool-use) | [AI SDLC](https://dj92.github.io/tech-notes/notes/ai-sdlc/) |
+| Agent systems | [Agent Sandbox](https://github.com/DJ92/genai/tree/main/agent-sandbox), [Sovereign Agent Platform](https://github.com/DJ92/genai/tree/main/sovereign-agent-platform), [Tool Use](https://github.com/DJ92/ai-research-portfolio/tree/main/02-tool-use) | [AI SDLC](https://dj92.github.io/tech-notes/notes/ai-sdlc/) |
 | LLM training and alignment | [Transformer](https://github.com/DJ92/ai-research-portfolio/tree/main/09-transformer-architecture), [Pre-Training](https://github.com/DJ92/ai-research-portfolio/tree/main/10-llm-pre-training), [SFT and DPO](https://github.com/DJ92/ai-research-portfolio/tree/main/11-post-training-methods), [LoRA](https://github.com/DJ92/ai-research-portfolio/tree/main/12-parameter-efficient-tuning) | [RLHF vs DPO](https://dj92.github.io/tech-notes/notes/alignment-rlhf-dpo/), [LoRA and Quantization](https://dj92.github.io/tech-notes/notes/peft-lora-quantization/) |
-| Evaluation and safety | [Prompt Injection Detector](https://github.com/DJ92/ai-research-portfolio/tree/main/05-agent-safety) | [LLM Evaluation](https://dj92.github.io/tech-notes/notes/llm-evaluation/) |
+| Evaluation and safety | [Agent Sandbox attack suite](https://github.com/DJ92/genai/tree/main/agent-sandbox#attacks), [Prompt Injection Detector](https://github.com/DJ92/ai-research-portfolio/tree/main/05-agent-safety) | [LLM Evaluation](https://dj92.github.io/tech-notes/notes/llm-evaluation/) |
 
 ## Selected Projects
 
 ### GenAI systems
 
+- [Agent Sandbox](https://github.com/DJ92/genai/tree/main/agent-sandbox): contains a coding agent that builds untrusted pull requests, with a default-deny policy, an egress proxy, and an attack suite.
 - [Sovereign Agent Platform](https://github.com/DJ92/genai/tree/main/sovereign-agent-platform): small-model-first workflow platform with policy-gated tool use, ingestion, job orchestration, a golden-task evaluation harness, and a developer CLI. The model path is currently a deterministic stub.
 - [Fine-Tuning + Retrieval Efficiency Lab](https://github.com/DJ92/genai/tree/main/fine-tuning/01-finetuning-retrieval-efficiency): LoRA-style query adaptation and retrieval indexes at 768, 384, and 256 dimensions, with tooling to compare quality, memory, and latency.
 
