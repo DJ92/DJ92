@@ -6,7 +6,18 @@ Staff machine learning engineer in digital advertising, specializing in large-sc
 
 I have designed and built systems that serve millions of users. The work here is personal: code, system designs, and notes that show how I approach the same kinds of problems. [Homepage](https://dj92.github.io/)
 
-## Featured Result
+## Featured Results
+
+**The loss mattered more than the model.** I compared seven retrieval models on real shopping clicks, predicting the next item from a catalog of 17,870:
+
+| Model | Right item in the top 100 |
+| --- | --- |
+| Two-tower, binary loss without a temperature | 14.4% |
+| Popularity | 40.4% |
+| Item co-occurrence | 82.3% |
+| Two-tower, softmax loss with logQ correction | 83.7% |
+
+Both two-tower rows use the same network. The best one beat co-occurrence by only 1.4 points, and co-occurrence was faster to train and to serve. [Method, limits, and raw data](https://github.com/DJ92/applied-ml/tree/main/recommendation-systems/01-two-tower-candidate-generation#results)
 
 **Why ONNX Runtime beats PyTorch on small batches.** I benchmarked a DCN-V2 ranking model on one CPU thread:
 
@@ -36,7 +47,7 @@ About 77% of PyTorch's one-row latency was fixed per-call overhead, so the gain 
 
 ### Ranking, retrieval, and risk
 
-- [Two-Tower Candidate Generation](https://github.com/DJ92/applied-ml/tree/main/recommendation-systems/01-two-tower-candidate-generation): embedding-based retrieval compared with popularity and matrix factorization baselines.
+- [Two-Tower Candidate Generation](https://github.com/DJ92/applied-ml/tree/main/recommendation-systems/01-two-tower-candidate-generation): next-click retrieval on real shopping sessions, compared with popularity, matrix factorization, and item co-occurrence.
 - [DCN-V2 Commerce Ranking](https://github.com/DJ92/applied-ml/tree/main/ranking-systems/01-dcnv2-commerce-ranking): deep ranking over sparse and dense features, with ablation and calibration analysis.
 - [ONNX Low-Latency Serving Lab](https://github.com/DJ92/applied-ml/tree/main/serving-systems/01-onnx-latency-lab): PyTorch-to-ONNX export, a reproducible CPU benchmark, and a scoring path with a mock feature store.
 - [Real-Time Payment Risk Decisioning](https://github.com/DJ92/applied-ml/tree/main/risk-systems/01-realtime-payment-risk-decisioning): event-time features, stream scoring, and approve, review, or decline thresholds on a PaySim-style dataset.
